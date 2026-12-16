@@ -1,0 +1,13 @@
+# Données brutes et base locale (trop lourdes, retéléchargeables)
+Data/
+bixi.duckdb
+bixi.duckdb.wal
+
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Fichiers locaux
+.claude/settings.local.json
+CLAUDE.local.md
