@@ -61,6 +61,17 @@ Sensibilité du bouche-trou (script 11, départs, validation 2025) :
 
 Les heures communes sont les 6 101 275 heures de 2025 de la règle à 3 jours. Écarts de 0,2 point au plus : le choix de 7 jours ne change pas les conclusions.
 
+Test final unique sur 2026 (script 12) : appris sur 2023-2025, 1 744 et 2 303 arbres, 2026 jusqu'au 31 octobre (5 950 101 heures, 222 stations nouvelles). Vérifié avant le lancement par un essai à blanc sur 2025, qui redonne exactement les bases du script 05.
+
+| WAPE, test 2026 | LightGBM | Base saisonnière | Base naïve |
+|---|---|---|---|
+| Départs, toutes les stations | 52,5 % | 69,8 % | 76,0 % |
+| Départs, stations connues | 52,1 % | 63,2 % | 70,8 % |
+| Départs, stations nouvelles | 57,2 % | 153,9 % | 142,5 % |
+| Arrivées, toutes les stations | 51,9 % | 69,4 % | 76,1 % |
+
+MAE des départs : 1,16 vélo par station et par heure (base saisonnière 1,54). Le résultat tient : 52,5 % en test contre 51,4 % en validation ; l'écart à la base saisonnière passe de 21,2 à 17,3 points, en partie parce que la base est meilleure en 2026 (69,8 % contre 72,6 %). Par mois : de 48 % (septembre) à 98 % (janvier). Le modèle prévoit 0 à 7 % de trop selon le mois, alors qu'il prévoyait trop peu en 2025 : la demande de 2026 a stagné ou baissé par rapport à 2025 de juin à octobre (rapport de 0,90 à 1,00), après une hausse de 10 à 18 % de 2024 à 2025.
+
 ## Limites à reprendre dans le rapport
 - Demande censurée : une station vide ne montre pas les usagers qui renoncent (voir le plan de nettoyage).
 - Jours perdus en début et en fin de saison, trous de 8 à 60 jours exclus.
