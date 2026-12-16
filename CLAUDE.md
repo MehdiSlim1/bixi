@@ -14,7 +14,7 @@ Prévoir la demande BIXI (Montréal) et proposer un meilleur rééquilibrage des
 
 Chaque couche est un livrable à elle seule. On avance étape par étape, sans parler d'échéances.
 
-Où on en est : données chargées dans `trajets_bruts`. Prochaine étape : le nettoyage, détaillé dans `docs/plan_nettoyage.md`.
+Où on en est : nettoyage terminé (scripts 01 à 03) : tables `stations` et `trajets` dans `bixi.duckdb`, décisions dans `DECISIONS.md`. Prochaine étape : couche 1, la demande par station et par heure.
 
 ## Faits sur les données
 - Source : données ouvertes BIXI, un CSV par année dans `Data/data/` (2023 à 2026). Les archives zip sont dans `Data/data_zipped/`.

@@ -24,6 +24,7 @@ Entrées :
 
 Sorties :
 - table `correspondance_stations` (nom, station_id, nb_noms) dans bixi.duckdb ;
+- table `stations_techniques` (nom) : la liste ci-dessous, lue par le script 03 ;
 - docs/stations_a_relire.csv : une question par cas douteux. Les décisions déjà
   notées sont conservées d'une exécution à l'autre.
 """
@@ -47,7 +48,7 @@ JOURS_ENSEMBLE_JUMELLES = 7  # actifs ensemble au moins 7 jours : deux stations 
 JOURS_ENSEMBLE_MAX_RELAIS = 2  # actifs ensemble 2 jours au plus : l'un remplace l'autre
 RELAIS_COURT_JOURS = 30      # relais en 30 jours au plus : renommage
 
-# Les 14 stations techniques (DECISIONS.md) : hors de la correspondance.
+# Les 15 stations techniques (DECISIONS.md) : hors de la correspondance.
 STATIONS_TECHNIQUES = [
     "cyclo", "Cyclo winter station", "Cyclo Gervais",
     "Cyclo - Station de contrôle principale", "Cyclo PBSC",
@@ -55,6 +56,7 @@ STATIONS_TECHNIQUES = [
     "Entrepôt - Porte de Gaspé (communément entrée hiver)",
     "9599 (test cyclochrome)", "Test ECO5.1.1", "MTL-ECO4-LAB",
     "MTL-ECO4-LAB-02", "MTL-ECO4-LAB-03", "MTL-ECO5.1-LAB", "MTL-lab-20-docks",
+    "8043",
 ]
 
 
@@ -77,7 +79,7 @@ def normaliser_nom(nom: str) -> str:
 
 def profil_des_noms(con) -> pd.DataFrame:
     """Une ligne par nom public : passages, position médiane, période et jours d'activité."""
-    con.execute("CREATE TEMP TABLE techniques AS SELECT unnest(?) AS nom", [STATIONS_TECHNIQUES])
+    con.execute("CREATE OR REPLACE TABLE stations_techniques AS SELECT unnest(?) AS nom", [STATIONS_TECHNIQUES])
     return con.sql(
         """
         WITH passages AS (
@@ -94,7 +96,7 @@ def profil_des_noms(con) -> pd.DataFrame:
                list(DISTINCT CAST(to_timestamp(t / 1000.0) AT TIME ZONE 'America/Montreal' AS DATE)) AS jours
         FROM passages
         WHERE nom IS NOT NULL AND lat <> 0
-          AND nom NOT IN (SELECT nom FROM techniques)
+          AND nom NOT IN (SELECT nom FROM stations_techniques)
         GROUP BY nom
         ORDER BY nom  -- ordre fixe : mêmes paires (nom_a, nom_b) à chaque exécution
         """
