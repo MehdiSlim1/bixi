@@ -35,10 +35,10 @@ ARRIVEE_COMPTEE = """(anomalie IS NULL OR anomalie = 'plus_24h')
     AND fin < (SELECT CAST(max(CAST(debut AS DATE)) + 1 AS TIMESTAMP) FROM trajets)"""
 
 
-def creer_demande(con):
+def creer_demande(con, table="demande_station_heure", bouche_trou=BOUCHE_TROU_JOURS):
     con.execute(
         f"""
-        CREATE OR REPLACE TABLE demande_station_heure AS
+        CREATE OR REPLACE TABLE {table} AS
         WITH departs AS (
             SELECT station_depart_id AS station_id, date_trunc('hour', debut) AS heure, count(*) AS departs
             FROM trajets
@@ -64,7 +64,7 @@ def creer_demande(con):
         jours AS (  -- le jour actif, plus les jours du trou qui suit s'il est court
             SELECT station_id, jour + CAST(k AS INTEGER) AS jour, k > 0 AS jour_comble
             FROM suivants,
-                 unnest(range(CASE WHEN trou BETWEEN 1 AND {BOUCHE_TROU_JOURS} THEN trou + 1 ELSE 1 END)) AS t(k)
+                 unnest(range(CASE WHEN trou BETWEEN 1 AND {bouche_trou} THEN trou + 1 ELSE 1 END)) AS t(k)
         ),
         heures AS (
             -- Les heures sont générées en temps réel (UTC) puis converties en heure de Montréal :
@@ -96,23 +96,23 @@ def creer_demande(con):
     )
 
 
-def marquer_evenements(con):
+def marquer_evenements(con, table="demande_station_heure"):
     """Colonne `evenement` : départs ou arrivées hors normes pour la station."""
     con.execute(
         f"""
-        CREATE OR REPLACE TABLE demande_station_heure AS
+        CREATE OR REPLACE TABLE {table} AS
         WITH seuils AS (
             SELECT station_id,
                    quantile_cont(departs, 0.99) FILTER (WHERE departs > 0) AS p99_departs,
                    quantile_cont(arrivees, 0.99) FILTER (WHERE arrivees > 0) AS p99_arrivees
-            FROM demande_station_heure
+            FROM {table}
             GROUP BY station_id
         )
         SELECT d.*,
                (d.departs >= {EVENEMENT_MIN} AND d.departs > {EVENEMENT_FOIS} * s.p99_departs)
                OR (d.arrivees >= {EVENEMENT_MIN} AND d.arrivees > {EVENEMENT_FOIS} * s.p99_arrivees)
                AS evenement
-        FROM demande_station_heure d JOIN seuils s USING (station_id)
+        FROM {table} d JOIN seuils s USING (station_id)
         ORDER BY d.station_id, d.heure
         """
     )

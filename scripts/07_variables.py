@@ -69,13 +69,13 @@ def creer_feries(con):
     con.execute("CREATE OR REPLACE TEMP TABLE feries AS SELECT CAST(jour AS DATE) AS jour FROM feries_df")
 
 
-def creer_voisins(con):
+def creer_voisins(con, source="demande_station_heure"):
     """Pour chaque station et chaque jour : stations ouvertes avant ce jour à moins de 500 m."""
     con.execute(
         f"""
         CREATE OR REPLACE TEMP TABLE premier_jour AS
         SELECT station_id, min(CAST(heure AS DATE)) AS premier_jour
-        FROM demande_station_heure GROUP BY station_id
+        FROM {source} GROUP BY station_id
         """
     )
     con.execute(
@@ -92,13 +92,13 @@ def creer_voisins(con):
     )
 
 
-def creer_variables(con):
+def creer_variables(con, source="demande_station_heure", cible="variables_modele"):
     con.execute(
-        """
-        CREATE OR REPLACE TABLE variables_modele AS
+        f"""
+        CREATE OR REPLACE TABLE {cible} AS
         WITH d AS (
             SELECT *, CAST(heure AS DATE) AS jour, hour(heure) AS h
-            FROM demande_station_heure
+            FROM {source}
         ),
         totaux AS (
             SELECT station_id, jour, sum(departs) AS total_departs, sum(arrivees) AS total_arrivees

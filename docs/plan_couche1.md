@@ -51,6 +51,16 @@ Les modèles réduits s'arrêtent plus tôt (222 à 505 arbres contre 1 744). Co
 
 Courbe d'apprentissage (script 10, départs, validation 2025) : appris sur 2024 seule, le modèle fait 51,4 % (MAE 1,177), autant qu'appris sur 2023-2024 (51,4 %, MAE 1,175). Stations connues 50,7 % contre 50,6 % ; nouvelles 58,6 % contre 59,0 %. La deuxième année n'apporte rien : une année plus ancienne (2022) a peu de chances d'aider.
 
+Sensibilité du bouche-trou (script 11, départs, validation 2025) :
+
+| Bouche-trou | Heures d'apprentissage | WAPE sur ses heures | WAPE sur les heures communes | Prévu / réel |
+|---|---|---|---|---|
+| 3 jours | 9 607 514 | 51,2 % | 51,2 % | 0,975 |
+| 7 jours (retenu) | 9 627 457 | 51,4 % | 51,3 % | 0,967 |
+| 14 jours | 9 643 201 | 51,2 % | 51,1 % | 0,977 |
+
+Les heures communes sont les 6 101 275 heures de 2025 de la règle à 3 jours. Écarts de 0,2 point au plus : le choix de 7 jours ne change pas les conclusions.
+
 ## Limites à reprendre dans le rapport
 - Demande censurée : une station vide ne montre pas les usagers qui renoncent (voir le plan de nettoyage).
 - Jours perdus en début et en fin de saison, trous de 8 à 60 jours exclus.
