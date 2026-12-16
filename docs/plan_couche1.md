@@ -32,7 +32,7 @@ Chaque décision se prend une à la fois (options, compromis, recommandation), p
 - Jours perdus en début et en fin de saison, trous de 8 à 60 jours exclus.
 
 ## À faire plus tard
-- Décidé : météo quotidienne d'Environnement Canada (Montréal-Trudeau) dans `Data/meteo/`. Valeurs manquantes : température absente 3 à 22 jours par an ; neige au sol renseignée seulement 94 à 138 jours par an (à traiter avant le modèle). Décembre 2026 : +3,0 °C en moyenne et 1 cm de neige au 15 déc.
+- Décidé : météo quotidienne d'Environnement Canada (Montréal-Trudeau) dans `Data/meteo/`. Valeurs manquantes : température absente 3 à 22 jours par an ; neige au sol renseignée seulement 94 à 138 jours par an (décidé : comblées avec les jours voisins, script `06_meteo.py`, table `meteo_jour`, colonne `meteo_comblee` : 42 jours sur 1 299). Décembre 2026 : +3,0 °C en moyenne et 1 cm de neige au 15 déc.
 - Météo : les hivers diffèrent beaucoup d'une année à l'autre (février : 14,9 départs par station et par jour en 2024, 7,6 en 2025) et d'un jour à l'autre (décembre 2025 : de 7 190 à 2 109 départs en 10 jours). Le mois ne suffit pas.
 - Calendrier d'événements comme variable du modèle (amélioration possible, à partir de la colonne `evenement`).
 - Test de sensibilité du seuil du bouche-trou (3, 7 et 14 jours) une fois le modèle prêt.
