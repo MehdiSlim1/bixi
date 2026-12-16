@@ -58,6 +58,8 @@ Les départs et les arrivées ne se calculent donc pas sur le même ensemble de 
      - Cas limite pour la relecture : `Marquette / Rachel` → `Émile-Duployé / Rachel` (26 m, 4 jours d'écart), probablement la même station déplacée d'un coin de rue.
      - Archives de la carte (archive.org) : 870 stations en sept. 2024, 953 en mai 2025, 1 075 en juin 2026. Les noms correspondent exactement à ceux des trajets ; 1 410 des 2 040 noms y figurent. Pas d'archive pour 2023.
      - Piège : l'identifiant de BIXI suit l'équipement, pas le lieu (`Atwater / Greene` → `Bourget / Notre-Dame` sous le même identifiant).
+     - Piège des fusions en chaîne : A = B et B = C donnent A = B = C, même si A et C sont deux stations. Le script 02 refuse toute fusion qui réunirait deux noms présents dans la même version de la carte, ou une paire gardée séparée. Les fusions sûres passent en premier, puis les relais les plus courts. Exemple corrigé : les six noms `Calixa-Lavallée / Rachel` forment deux stations (la principale et l'« ouest », ex-« Rachel 2 »), et non une seule.
+     - Règles de tri (voir `DECISIONS.md`) et 9 archives de la carte : 2 025 noms → 1 637 stations, 55 questions à relire dans `docs/stations_a_relire.csv` (54 relais longs, 1 cas avec quelques jours ensemble).
    - Décision ouverte : le nom et les coordonnées d'une station regroupée (nom le plus récent ? médiane des positions ?). La précision des coordonnées change selon l'année (6 décimales en 2023, 14 ensuite).
    - Décidé : les 5 248 trajets sans station de départ sont marqués `sans_depart` et exclus de la demande (départ et arrivée). Probablement des opérations du personnel (semaine, heures de travail, fin de saison 2023), puis un problème corrigé. Leurs arrivées se concentrent dans le Sud-Ouest (`Bourgeoys / Favard`, `Métro Charlevoix`) : à noter dans les limites.
    - Piste pour la couche 2 : les valets des stations dépôt font déjà du rééquilibrage manuel aux stations les plus chargées. Leurs mouvements de vélos ne sont pas dans les trajets.
@@ -68,7 +70,10 @@ Les trajets mesurent la demande **satisfaite**, pas la demande **réelle**. Quan
 
 ## Livrables
 - Table `trajets` (propre) et table `stations` dans `bixi.duckdb`.
-- Script numéroté dans `scripts/` (`02_nettoyer_trajets.py`).
+- Deux scripts numérotés dans `scripts/`, parce que la relecture manuelle s'intercale entre les deux :
+  - `02_correspondance_stations.py` : propose les fusions de noms, applique la relecture (`docs/stations_a_relire.csv`, versionné) et crée la table `correspondance_stations`. Il se relance en quelques secondes.
+  - `03_nettoyer_trajets.py` : crée la table `trajets` avec la colonne `anomalie` et la station regroupée.
+- Archives de la carte dans `Data/gbfs/` (non versionnées, source notée dans le script 02).
 - Bilan avant/après par année : combien de trajets retirés, et pour quelle raison. Il servira dans la section « hypothèses et limites » du rapport.
 
 ## Ensuite
