@@ -28,7 +28,11 @@ EVENEMENT_FOIS = 3
 
 # Ce qui compte comme départ et comme arrivée (tableau du plan de nettoyage).
 DEPART_COMPTE = "(anomalie IS NULL OR anomalie IN ('sans_fin', 'fin_sans_station', 'plus_24h'))"
-ARRIVEE_COMPTEE = "(anomalie IS NULL OR anomalie = 'plus_24h')"
+# Les données s'arrêtent au dernier départ (31 oct. 2026). Après ce jour, seules les arrivées des
+# trajets en cours sont connues : les garder créerait des jours « actifs » sans aucun départ possible,
+# donc de faux zéros. On ne compte que les arrivées jusqu'à la fin du dernier jour de départ.
+ARRIVEE_COMPTEE = """(anomalie IS NULL OR anomalie = 'plus_24h')
+    AND fin < (SELECT CAST(max(CAST(debut AS DATE)) + 1 AS TIMESTAMP) FROM trajets)"""
 
 
 def creer_demande(con):
