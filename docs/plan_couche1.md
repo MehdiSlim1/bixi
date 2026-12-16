@@ -21,6 +21,10 @@ Chaque décision se prend une à la fois (options, compromis, recommandation), p
 
 ## 3. Modèles
 - D'abord la base simple, mesurée sur la validation 2025.
+  - Script `05_base_simple.py`, table `resultats_modeles`. Décidé : deux bases (voir `DECISIONS.md`). Base naïve, validation 2025, départs : WAPE 84,0 % (MAE 1,92 vélo par heure) ; stations connues 74,8 %, stations nouvelles 172,5 %. Arrivées presque identiques.
+  - Faiblesse : la base ignore la saison. En hiver elle prévoit 5 à 9 fois la demande réelle (WAPE de 390 à 834 %), en été elle la sous-estime d'environ 30 % (WAPE 54 %), car 2025 est plus forte que 2023-2024.
+  - Base saisonnière (station × mois × jour × heure), validation 2025, départs : WAPE 72,6 % (MAE 1,66) ; stations connues 62,0 %, nouvelles 175,0 %. C'est la barre à battre.
+  - Plancher estimé (bruit d'un comptage de Poisson, stations connues) : environ 38 %. Même un modèle parfait garderait une forte erreur à l'échelle d'une station et d'une heure.
 - Puis les modèles, comparés à la base sur 2025.
 
 ## Limites à reprendre dans le rapport
@@ -28,6 +32,8 @@ Chaque décision se prend une à la fois (options, compromis, recommandation), p
 - Jours perdus en début et en fin de saison, trous de 8 à 60 jours exclus.
 
 ## À faire plus tard
+- Décidé : météo quotidienne d'Environnement Canada (Montréal-Trudeau) dans `Data/meteo/`. Valeurs manquantes : température absente 3 à 22 jours par an ; neige au sol renseignée seulement 94 à 138 jours par an (à traiter avant le modèle). Décembre 2026 : +3,0 °C en moyenne et 1 cm de neige au 15 déc.
+- Météo : les hivers diffèrent beaucoup d'une année à l'autre (février : 14,9 départs par station et par jour en 2024, 7,6 en 2025) et d'un jour à l'autre (décembre 2025 : de 7 190 à 2 109 départs en 10 jours). Le mois ne suffit pas.
 - Calendrier d'événements comme variable du modèle (amélioration possible, à partir de la colonne `evenement`).
 - Test de sensibilité du seuil du bouche-trou (3, 7 et 14 jours) une fois le modèle prêt.
 - Test de transfert sur Sherbrooke, méthode fixée avant de regarder les résultats.
