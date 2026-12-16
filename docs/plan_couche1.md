@@ -25,7 +25,10 @@ Chaque décision se prend une à la fois (options, compromis, recommandation), p
   - Faiblesse : la base ignore la saison. En hiver elle prévoit 5 à 9 fois la demande réelle (WAPE de 390 à 834 %), en été elle la sous-estime d'environ 30 % (WAPE 54 %), car 2025 est plus forte que 2023-2024.
   - Base saisonnière (station × mois × jour × heure), validation 2025, départs : WAPE 72,6 % (MAE 1,66) ; stations connues 62,0 %, nouvelles 175,0 %. C'est la barre à battre.
   - Plancher estimé (bruit d'un comptage de Poisson, stations connues) : environ 38 %. Même un modèle parfait garderait une forte erreur à l'échelle d'une station et d'une heure.
-- Puis les modèles, comparés à la base sur 2025.
+- Décidé : LightGBM, objectif Poisson, un modèle global (départs, arrivées), comparé aux deux bases sur 2025.
+- Décidé : prévision la veille (à minuit, les 24 heures du lendemain), sans information postérieure.
+- Décidé : quatre groupes de variables (calendrier, météo, station, historique récent), voir `DECISIONS.md`.
+- À faire : table des variables, puis apprentissage sur 2023-2024 et comparaison aux deux bases sur 2025.
 
 ## Limites à reprendre dans le rapport
 - Demande censurée : une station vide ne montre pas les usagers qui renoncent (voir le plan de nettoyage).
