@@ -28,7 +28,15 @@ Chaque décision se prend une à la fois (options, compromis, recommandation), p
 - Décidé : LightGBM, objectif Poisson, un modèle global (départs, arrivées), comparé aux deux bases sur 2025.
 - Décidé : prévision la veille (à minuit, les 24 heures du lendemain), sans information postérieure.
 - Décidé : quatre groupes de variables (calendrier, météo, station, historique récent), voir `DECISIONS.md`.
-- À faire : table des variables, puis apprentissage sur 2023-2024 et comparaison aux deux bases sur 2025.
+- Fait : table `variables_modele` (script 07) et premier modèle `lightgbm_v1` (script 08), validation 2025.
+
+| Départs, validation 2025 | LightGBM | Base saisonnière | Base naïve |
+|---|---|---|---|
+| Toutes les stations | 51,4 % | 72,6 % | 84,0 % |
+| Stations connues | 50,6 % | 62,0 % | 74,8 % |
+| Stations nouvelles | 59,0 % | 175,0 % | 172,5 % |
+
+Arrivées : 50,6 % (saisonnière 72,1 %). Par mois, l'erreur va de 46 % (septembre) à 103 % (février). Le modèle prévoit 9 à 12 % de moins que la réalité en mai, juin, novembre, janvier et février. La moyenne des 7 derniers jours à la même heure porte 70 % du gain du modèle.
 
 ## Limites à reprendre dans le rapport
 - Demande censurée : une station vide ne montre pas les usagers qui renoncent (voir le plan de nettoyage).
