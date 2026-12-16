@@ -38,6 +38,19 @@ Chaque décision se prend une à la fois (options, compromis, recommandation), p
 
 Arrivées : 50,6 % (saisonnière 72,1 %). Par mois, l'erreur va de 46 % (septembre) à 103 % (février). Le modèle prévoit 9 à 12 % de moins que la réalité en mai, juin, novembre, janvier et février. La moyenne des 7 derniers jours à la même heure porte 70 % du gain du modèle.
 
+Apport de chaque groupe (script 09, départs, validation 2025) : on retire un groupe, on réentraîne, on mesure la hausse de l'erreur.
+
+| Groupe retiré | WAPE toutes | Hausse | Hausse, stations nouvelles |
+|---|---|---|---|
+| Historique récent | 57,8 % | +6,4 points | +14,3 points |
+| Calendrier | 56,4 % | +5,1 points | +5,0 points |
+| Météo | 54,1 % | +2,7 points | +2,1 points |
+| Station | 52,6 % | +1,2 point | +1,3 point |
+
+Les modèles réduits s'arrêtent plus tôt (222 à 505 arbres contre 1 744). Contrôle : le modèle complet coupé au même nombre d'arbres fait 52,8 % (222), 52,1 % (360) et 51,9 % (500) ; l'ordre des groupes ne change pas, mais l'apport du groupe station tombe à environ 0,7 point. Les 70 % de gain de la moyenne sur 7 jours n'en font pas une variable irremplaçable : sans tout l'historique, l'erreur ne monte que de 6,4 points, le calendrier et la station prennent le relais.
+
+Courbe d'apprentissage (script 10, départs, validation 2025) : appris sur 2024 seule, le modèle fait 51,4 % (MAE 1,177), autant qu'appris sur 2023-2024 (51,4 %, MAE 1,175). Stations connues 50,7 % contre 50,6 % ; nouvelles 58,6 % contre 59,0 %. La deuxième année n'apporte rien : une année plus ancienne (2022) a peu de chances d'aider.
+
 ## Limites à reprendre dans le rapport
 - Demande censurée : une station vide ne montre pas les usagers qui renoncent (voir le plan de nettoyage).
 - Jours perdus en début et en fin de saison, trous de 8 à 60 jours exclus.
