@@ -60,7 +60,9 @@ Les départs et les arrivées ne se calculent donc pas sur le même ensemble de 
      - Piège : l'identifiant de BIXI suit l'équipement, pas le lieu (`Atwater / Greene` → `Bourget / Notre-Dame` sous le même identifiant).
      - Piège des fusions en chaîne : A = B et B = C donnent A = B = C, même si A et C sont deux stations. Le script 02 refuse toute fusion qui réunirait deux noms présents dans la même version de la carte, ou une paire gardée séparée. Les fusions sûres passent en premier, puis les relais les plus courts. Exemple corrigé : les six noms `Calixa-Lavallée / Rachel` forment deux stations (la principale et l'« ouest », ex-« Rachel 2 »), et non une seule.
      - Règles de tri (voir `DECISIONS.md`) et 9 archives de la carte : 2 025 noms → 1 637 stations, 55 questions à relire dans `docs/stations_a_relire.csv` (54 relais longs, 1 cas avec quelques jours ensemble).
-   - Décision ouverte : le nom et les coordonnées d'une station regroupée (nom le plus récent ? médiane des positions ?). La précision des coordonnées change selon l'année (6 décimales en 2023, 14 ensuite).
+   - Décidé : une colonne `reseau` (`montreal` / `sherbrooke`), d'après la position de la station. Environ 28 stations de Sherbrooke (41 500 départs, 2025 et 2026) : réseau séparé, gardé pour un test de transfert à la fin de la couche 1. Le seul trajet entre les deux villes sera signalé dans le bilan.
+   - Anomalie : `Smith / Peel` a les coordonnées (-1, -1) en 2023 (96 700 trajets). Le nom et l'arrondissement sont bons, et la médiane du script 02 n'est pas faussée. Les coordonnées des trajets viendront de la table des stations, pas des lignes brutes.
+   - Décidé : chaque station regroupée prend le nom le plus récent, la médiane des positions de sa dernière année et l'arrondissement de cette année (table `stations`). 58 stations ont bougé de plus de 20 m sans changer de nom (jusqu'à 134 m). La précision des coordonnées change selon l'année (6 décimales en 2023, 14 ensuite).
    - Décidé : les 5 248 trajets sans station de départ sont marqués `sans_depart` et exclus de la demande (départ et arrivée). Probablement des opérations du personnel (semaine, heures de travail, fin de saison 2023), puis un problème corrigé. Leurs arrivées se concentrent dans le Sud-Ouest (`Bourgeoys / Favard`, `Métro Charlevoix`) : à noter dans les limites.
    - Piste pour la couche 2 : les valets des stations dépôt font déjà du rééquilibrage manuel aux stations les plus chargées. Leurs mouvements de vélos ne sont pas dans les trajets.
    - Le flux GBFS (`gbfs.velobixi.com`) ne montre que le réseau du moment (262 stations l'hiver) et ne distingue ni dépôt ni atelier. Il sert à confirmer qu'une station est publique, pas de source principale.
@@ -72,7 +74,7 @@ Les trajets mesurent la demande **satisfaite**, pas la demande **réelle**. Quan
 - Table `trajets` (propre) et table `stations` dans `bixi.duckdb`.
 - Deux scripts numérotés dans `scripts/`, parce que la relecture manuelle s'intercale entre les deux :
   - `02_correspondance_stations.py` : propose les fusions de noms, applique la relecture (`docs/stations_a_relire.csv`, versionné) et crée la table `correspondance_stations`. Il se relance en quelques secondes.
-  - `03_nettoyer_trajets.py` : crée la table `trajets` avec la colonne `anomalie` et la station regroupée.
+  - `03_nettoyer_trajets.py` : crée la table `trajets` avec les colonnes `anomalie` et `reseau`, et la station regroupée.
 - Archives de la carte dans `Data/gbfs/` (non versionnées, source notée dans le script 02).
 - Bilan avant/après par année : combien de trajets retirés, et pour quelle raison. Il servira dans la section « hypothèses et limites » du rapport.
 
