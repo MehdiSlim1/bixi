@@ -81,7 +81,8 @@ Question : un modèle appris sur Montréal sait-il prévoir un réseau qu'il n'a
 - **Comparaisons** sur Sherbrooke 2026 (heures `evenement` écartées), WAPE et MAE : base naïve et base saisonnière apprises sur Sherbrooke 2025 ; **modèle local**, mêmes variables que B, appris sur Sherbrooke 2025 (nombre d'arbres choisi par arrêt automatique sur septembre-octobre 2025, puis réappris sur toute l'année 2025).
 - **Diagnostic des écarts** : description moyenne des stations dans chaque ville, précision (AUC) de la régression logistique.
 - Tous les résultats sont publiés, quels qu'ils soient. Rien n'est réglé après avoir vu Sherbrooke 2026.
-- À décider : la météo utilisée pour Sherbrooke.
+- Décidé : météo de la station SHERBROOKE (7028123), voir `DECISIONS.md`. Elle ne donne que températures et précipitations totales : partage pluie / neige selon la température moyenne (≥ 0 °C : pluie), vérifié d'abord sur Montréal ; neige au sol de LENNOXVILLE (7024280). Fichiers 2025-2026 dans `Data/meteo/sherbrooke/` (sous-dossier : le script 06 lit tous les `Data/meteo/meteo_quotidienne_*.csv`). Sur les jours d'activité du réseau, températures manquantes 4 jours sur 136 (2025) et 6 sur 200 (2026), précipitations 1 jour sur 136 ; température moyenne sous 0 °C 5 jours (2025) et 3 jours (2026).
+- Décidé : le réseau de Sherbrooke roule du 4 juillet au 16 novembre 2025, puis du 15 avril au 31 octobre 2026 ; les bases et le modèle local appris sur 2025 n'ont jamais vu avril, mai ni juin. Évaluation sur toute la saison 2026 (chiffre principal), publiée aussi en deux périodes : mois vus (4 juillet-31 octobre) et mois non vus (15 avril-3 juillet). Base saisonnière de Sherbrooke : une case sans historique reprend la base naïve au lieu de 0 (voir `DECISIONS.md`).
 
 ## Limites à reprendre dans le rapport
 - Demande censurée : une station vide ne montre pas les usagers qui renoncent (voir le plan de nettoyage).
