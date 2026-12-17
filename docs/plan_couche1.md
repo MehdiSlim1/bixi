@@ -72,6 +72,17 @@ Test final unique sur 2026 (script 12) : appris sur 2023-2025, 1 744 et 2 303 ar
 
 MAE des départs : 1,16 vélo par station et par heure (base saisonnière 1,54). Le résultat tient : 52,5 % en test contre 51,4 % en validation ; l'écart à la base saisonnière passe de 21,2 à 17,3 points, en partie parce que la base est meilleure en 2026 (69,8 % contre 72,6 %). Par mois : de 48 % (septembre) à 98 % (janvier). Le modèle prévoit 0 à 7 % de trop selon le mois, alors qu'il prévoyait trop peu en 2025 : la demande de 2026 a stagné ou baissé par rapport à 2025 de juin à octobre (rapport de 0,90 à 1,00), après une hausse de 10 à 18 % de 2024 à 2025.
 
+## 4. Test de transfert vers Sherbrooke (méthode fixée avant de regarder les données de Sherbrooke)
+
+Question : un modèle appris sur Montréal sait-il prévoir un réseau qu'il n'a jamais vu ? Départs seulement (les arrivées se comportent de la même façon à Montréal).
+
+- **Modèle B (transférable)** : appris sur Montréal 2023-2025, mêmes réglages et 1 744 arbres, sans latitude, longitude ni arrondissement (ils décrivent un lieu de Montréal). Ajout de la **position relative** : distance de la station au centre de son propre réseau (moyenne des positions des stations), divisée par la distance médiane des stations de ce réseau à ce centre.
+- **Modèle B pondéré** : le même, chaque station de Montréal pondérée selon sa ressemblance avec Sherbrooke. Description de chaque station : départs moyens par heure, part d'heures sans départ, part des départs de 7 h à 9 h, part de 16 h à 19 h, position relative, voisins à 500 m (Montréal sur 2023-2025, Sherbrooke sur 2025 seulement). Une régression logistique devine « Montréal ou Sherbrooke » ; poids d'une station de Montréal = p / (1 − p), plafonné au 99e centile puis ramené à une moyenne de 1.
+- **Comparaisons** sur Sherbrooke 2026 (heures `evenement` écartées), WAPE et MAE : base naïve et base saisonnière apprises sur Sherbrooke 2025 ; **modèle local**, mêmes variables que B, appris sur Sherbrooke 2025 (nombre d'arbres choisi par arrêt automatique sur septembre-octobre 2025, puis réappris sur toute l'année 2025).
+- **Diagnostic des écarts** : description moyenne des stations dans chaque ville, précision (AUC) de la régression logistique.
+- Tous les résultats sont publiés, quels qu'ils soient. Rien n'est réglé après avoir vu Sherbrooke 2026.
+- À décider : la météo utilisée pour Sherbrooke.
+
 ## Limites à reprendre dans le rapport
 - Demande censurée : une station vide ne montre pas les usagers qui renoncent (voir le plan de nettoyage).
 - Jours perdus en début et en fin de saison, trous de 8 à 60 jours exclus.
@@ -81,4 +92,4 @@ MAE des départs : 1,16 vélo par station et par heure (base saisonnière 1,54).
 - Météo : les hivers diffèrent beaucoup d'une année à l'autre (février : 14,9 départs par station et par jour en 2024, 7,6 en 2025) et d'un jour à l'autre (décembre 2025 : de 7 190 à 2 109 départs en 10 jours). Le mois ne suffit pas.
 - Calendrier d'événements comme variable du modèle (amélioration possible, à partir de la colonne `evenement`).
 - Test de sensibilité du seuil du bouche-trou (3, 7 et 14 jours) une fois le modèle prêt.
-- Test de transfert sur Sherbrooke, méthode fixée avant de regarder les résultats.
+- Transfert vers Sherbrooke : données de quartier (population, universités, pôles de transport, relief) comme descriptions de station, si le transfert le justifie.
