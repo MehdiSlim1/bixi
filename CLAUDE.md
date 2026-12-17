@@ -14,7 +14,7 @@ Prévoir la demande BIXI (Montréal) et proposer un meilleur rééquilibrage des
 
 Chaque couche est un livrable à elle seule. On avance étape par étape, sans parler d'échéances.
 
-Où on en est : nettoyage terminé (scripts 01 à 03) : tables `stations` et `trajets` dans `bixi.duckdb`, décisions dans `DECISIONS.md`. Prochaine étape : couche 1, la demande par station et par heure.
+Où on en est : nettoyage terminé (scripts 01 à 03) : tables `stations` et `trajets` dans `bixi.duckdb`. Couche 1 terminée (scripts 04 à 19) : modèle LightGBM de la demande par station et par heure, test unique sur 2026, test de transfert vers Sherbrooke ; résultats dans `docs/bilan_couche1.md`, détail dans `docs/plan_couche1.md`, décisions dans `DECISIONS.md`. Prochaine étape : couche 2, le rééquilibrage.
 
 ## Faits sur les données
 - Source : données ouvertes BIXI, un CSV par année dans `Data/data/` (2023 à 2026). Les archives zip sont dans `Data/data_zipped/`.
