@@ -5,6 +5,7 @@ bixi.duckdb.wal
 
 # Environnement Python
 .venv/
+.venv312/
 __pycache__/
 *.pyc
 
