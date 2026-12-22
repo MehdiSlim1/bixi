@@ -82,7 +82,8 @@ def simuler(annee, camions, parc=m25.PARC, autres=()):
     env, journal = simpy.Environment(), []
     reseau = m26.Reseau(plan[0], parc)
     reseau.parc, reseau.dans_camions = parc, 0
-    env.process(tournees_de_nuit(env, reseau, plan, camions, journal))
+    if camions:
+        env.process(tournees_de_nuit(env, reseau, plan, camions, journal))
     for processus in autres:
         env.process(processus(env, reseau, plan, journal))
     env.run()
