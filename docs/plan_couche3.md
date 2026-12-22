@@ -98,7 +98,9 @@ Gain de 20 la nuit + 10 à midi face à 30 la nuit, en clients perdus par statio
 - Contrôle avec la règle simple, 2026 : 11,94 et 11,35, contre 11,94 et 11,34 au script 33.
 - Résultat 2025, clients perdus par station et par jour, OR-Tools partout : 12,27 avec 30 équipes la nuit (4,68 départs + 7,59 retours) ; 10,93 avec 20 la nuit + 10 à midi (6,39 + 4,54). Gain de 1,34 (IC 95 % : 1,18 à 1,54), soit 10,9 %, contre 9,6 % avec la règle simple. Midi fait mieux chaque mois, de 22 % fin avril à 8 % en octobre. Comme avec la règle simple, il évite des retours refusés mais ajoute des départs refusés.
 - Durées 2025 : les tournées de midi finissent après 340 min en moyenne et 363 au plus.
-- Résultat 2026 : à venir, même script sans changement.
+- Résultat 2026, même script sans changement : 10,68 avec 30 équipes la nuit (4,93 + 5,75) ; 9,91 avec 20 la nuit + 10 à midi (6,36 + 3,56). Gain de 0,76 (IC 95 % : 0,66 à 0,89), soit 7,2 %, contre 5,0 % avec la règle simple. Midi fait mieux chaque mois. Fin des tournées de midi : 337 min en moyenne, 362 au plus.
+- Coût par client sauvé de plus face à 20 la nuit (14,35), 2026 : 1,91 $ à midi, 2,31 $ la nuit. Par départ sauvé : 2,88 $ et 1,94 $.
+- Règle de lecture remplie : la recommandation de midi tient aussi avec OR-Tools.
 
 ## 6. Ensuite
 - Bilan fait : `docs/bilan_couche3.md`.
