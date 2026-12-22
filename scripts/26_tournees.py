@@ -77,23 +77,26 @@ def matrice_minutes(arrets, u, v, facteur, detour):
     return np.ceil(10 * np.where(s[:, None] == s, 0, metres) / VITESSE) / 10
 
 
-def tournees_simples(arrets, trajet, camions):
+def tournees_simples(arrets, trajet, camions, ralenti=None, arret=MIN_ARRET):
     """Le premier camion libre choisit l'arrêt au meilleur gain par minute.
 
     Il ne charge que s'il lui reste ensuite le temps de rouler et de décharger.
+    ralenti(minute) : allongement des trajets selon l'heure, pour les tournées de jour (couche 3).
+    arret : minutes fixes par arrêt.
     """
     velos = np.array([a[1] for a in arrets])
     gain = np.array([a[2] for a in arrets])
-    travail = MIN_ARRET + MIN_VELO * np.abs(velos)
+    travail = arret + MIN_VELO * np.abs(velos)
     libre = np.ones(len(arrets), bool)
     routes = [[] for _ in range(camions)]
     file = [(0.0, c, 0, -1) for c in range(camions)]
     while file:
         instant, c, charge, ici = heapq.heappop(file)
-        duree = travail + (trajet[ici] if ici >= 0 else 0)
+        lent = ralenti(instant) if ralenti else 1
+        duree = travail + (np.ceil(10 * trajet[ici] * lent) / 10 if ici >= 0 else 0)
         fin = np.round(instant + duree, 1)
         # Réserve pour vider le camion : deux arrêts et un trajet de 5 minutes.
-        reserve = 2 * MIN_ARRET + 5 + MIN_VELO * (charge + velos)
+        reserve = 2 * arret + 5 * lent + MIN_VELO * (charge + velos)
         charger = (velos > 0) & (charge + velos <= CAPACITE_CAMION) & (fin + reserve <= DUREE)
         deposer = (velos < 0) & (charge + velos >= 0) & (fin <= DUREE)
         possible = libre & (charger | deposer)
@@ -206,6 +209,29 @@ class Reseau:
         self._jouer(seconde)
 
 
+def velos_possibles(reseau, s, prevus, charge):
+    """Vélos vraiment chargés (> 0) ou déposés (< 0) à la station, selon son état et celui du camion."""
+    if reseau.capacite[s] == 0:
+        return 0
+    if prevus > 0:
+        return min(prevus, reseau.stock[s], CAPACITE_CAMION - charge)
+    return -min(-prevus, max(reseau.capacite[s] - reseau.stock[s], 0), charge)
+
+
+def vider_camion(reseau, s, charge):
+    """Dépose les vélos restants aux places libres les plus proches. Renvoie [(station, vélos)]."""
+    depots = []
+    for v in reseau.voisines[s]:
+        pris = min(charge, max(reseau.capacite[v] - reseau.stock[v], 0))
+        if pris:
+            reseau.stock[v] += pris
+            charge -= pris
+            depots.append((v, pris))
+        if charge == 0:
+            break
+    return depots
+
+
 def executer(reseau, arrets, routes, trajet, minuit, etiquette):
     """Chaque camion suit sa route. Un arrêt plus court que prévu avance les suivants."""
     lignes, charge = [], [0] * len(routes)
@@ -216,13 +242,7 @@ def executer(reseau, arrets, routes, trajet, minuit, etiquette):
         k = routes[c][rang]
         s, prevus, gain = arrets[k]
         reseau.avancer(minuit + int(60 * minute))
-        stock, places = reseau.stock[s], max(reseau.capacite[s] - reseau.stock[s], 0)
-        if reseau.capacite[s] == 0:
-            fait = 0
-        elif prevus > 0:
-            fait = min(prevus, stock, CAPACITE_CAMION - charge[c])
-        else:
-            fait = -min(-prevus, places, charge[c])
+        fait = velos_possibles(reseau, s, prevus, charge[c])
         reseau.stock[s] -= fait
         charge[c] += fait
         lignes.append((*etiquette, c, rang, s, minute, prevus, fait, gain))
@@ -231,14 +251,9 @@ def executer(reseau, arrets, routes, trajet, minuit, etiquette):
             heapq.heappush(file, (fin + trajet[k, routes[c][rang + 1]], c, rang + 1))
         elif charge[c]:
             # Camion pas vide : dépôt aux places libres les plus proches.
-            for v in reseau.voisines[s]:
-                pris = min(charge[c], max(reseau.capacite[v] - reseau.stock[v], 0))
-                reseau.stock[v] += pris
+            for v, pris in vider_camion(reseau, s, charge[c]):
                 charge[c] -= pris
-                if pris:
-                    lignes.append((*etiquette, c, rang + 1, v, fin, 0, -pris, 0.0))
-                if charge[c] == 0:
-                    break
+                lignes.append((*etiquette, c, rang + 1, v, fin, 0, -pris, 0.0))
         assert fin <= DUREE + 1e-6, "tournée de plus de 6 h"
         assert sum(reseau.stock) + sum(charge) + len(reseau.en_route) == reseau.parc, "parc non conservé"
     return lignes
@@ -248,8 +263,8 @@ COLONNES = ["politique", "camions", "etat", "jour", "camion", "ordre", "station_
             "velos_faits", "gain_prevu"]
 
 
-def simuler(annee, politique, camions, etat, secondes, nuits, parc=m25.PARC, table_courbes="inventaires_cibles",
-            table_soldes="soldes_nuit", places=0):
+def charger_plan(annee, etat="prevu", table_courbes="inventaires_cibles", table_soldes="soldes_nuit", places=0):
+    """Tout ce qu'il faut pour planifier : données du réseau, courbes et soldes par jour, positions, distances."""
     donnees = m25.charger(annee, table_courbes, places)
     ids, jours = donnees[0], donnees[1]
     rang = {s: i for i, s in enumerate(ids)}
@@ -268,8 +283,13 @@ def simuler(annee, politique, camions, etat, secondes, nuits, parc=m25.PARC, tab
             if s in rang:
                 solde[j, rang[s]] = x
     con.close()
-    u, v = st["u_m"].to_numpy(), st["v_m"].to_numpy()
+    return donnees, courbes, solde, st["u_m"].to_numpy(), st["v_m"].to_numpy(), facteur, detour
 
+
+def simuler(annee, politique, camions, etat, secondes, nuits, parc=m25.PARC, table_courbes="inventaires_cibles",
+            table_soldes="soldes_nuit", places=0):
+    donnees, courbes, solde, u, v, facteur, detour = charger_plan(annee, etat, table_courbes, table_soldes, places)
+    ids, jours = donnees[0], donnees[1]
     reseau = Reseau(donnees, parc)
     reseau.parc = parc
     lignes, bilan = [], []

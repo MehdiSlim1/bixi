@@ -23,7 +23,8 @@ jour ; arrivées moins départs prévus de minuit à 5 h, pour planifier les tou
 Seule l'année demandée est remplacée. Avec `--variante`, seules les courbes sont recalculées, à partir
 de `previsions_couche2`, dans `inventaires_cibles_<variante>` : les tables principales ne changent pas.
 Variantes : `poids2` (retour impossible compté 2 fois), `places20` (20 % de places en plus),
-`matin` (pertes de 5 h à midi) et `midi` (inventaire à midi, pertes de midi à minuit).
+`matin` (pertes de 5 h à midi) et `midi` (inventaire à midi, pertes de midi à minuit) ;
+`h15`, `h18`, `h21` : comme `midi`, à partir de 15 h, 18 h et 21 h (tournées de jour, script 31).
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -48,7 +49,8 @@ SAISON = ("04-15", "10-31")
 POIDS_RETOUR = 1.0
 LOT = 300  # stations-jours calculés ensemble (petits lots : 7 fois plus rapide que 4 000)
 FILS = 8
-VARIANTES = {"poids2": {"poids": 2.0}, "places20": {"places": 20}, "matin": {"heures": (5, 12)}, "midi": {"heures": (12, 24)}}
+VARIANTES = {"poids2": {"poids": 2.0}, "places20": {"places": 20}, "matin": {"heures": (5, 12)}, "midi": {"heures": (12, 24)},
+             "h15": {"heures": (15, 24)}, "h18": {"heures": (18, 24)}, "h21": {"heures": (21, 24)}}
 
 
 def _courbes_lot(departs, arrivees, capacites, poids_retour):
