@@ -2,7 +2,7 @@
 
 ## L'essentiel
 
-BIXI compte plus de 1 200 stations, mais les vélos ne restent pas là où on en a besoin. Les clients les prennent à une station et les laissent à une autre, où la demande du lendemain est parfois faible. Si personne ne les déplace, des stations se vident, d'autres se remplissent, et des clients repartent sans vélo ou ne trouvent pas de place. Combien d'équipes faut-il envoyer, et à quel moment ?
+BIXI compte près de 1 100 stations, mais les vélos ne restent pas là où on en a besoin. Les clients les prennent à une station et les laissent à une autre, où la demande du lendemain est parfois faible. Si personne ne les déplace, des stations se vident, d'autres se remplissent, et des clients repartent sans vélo ou ne trouvent pas de place. Combien d'équipes faut-il envoyer, et à quel moment ?
 
 **Ma recommandation : d'abord 20 équipes la nuit. Ensuite, 10 à midi, mais seulement si les arrêts sont courts et si éviter les stations pleines compte pour BIXI.**
 
@@ -38,6 +38,8 @@ Jusqu'à la 20e, chaque équipe vaut nettement plus que son prix. Les 10 suivant
 | Prévoir la demande sans aucune erreur | −1,4 % |
 | Passer de 11 000 à 12 600 vélos | +4,0 % |
 
+**Mon modèle de prévision aide donc peu les tournées.** Si on les planifie avec la simple moyenne des 7 derniers jours, 2026 donne presque le même résultat : le modèle évite 0,5 % des clients perdus avec 15 équipes, 1,4 % avec 20 et 2,7 % avec 30. Il compte un peu plus quand les camions limitent moins. Pour décider où envoyer 15 ou 20 équipes, cette moyenne suffit presque. Ce tableau et ce test utilisent des tournées simples, sans OR-Tools.
+
 **La limite de ce calcul :** les 2 $ par client ne sont pas tous de l'argent encaissé. Un retour sauvé évite un désagrément, pas une perte de revenu. Si BIXI ne lui donne aucune valeur, 20 équipes ne couvrent pas leur prix. Le rééquilibrage se défend donc comme un service aux clients, pas par ses seuls revenus.
 
 ## 2. Au-delà, midi vaut mieux que la nuit, à deux conditions
@@ -57,15 +59,32 @@ Midi ne bat donc la nuit qu'à deux conditions :
 1. **Les arrêts sont courts :** moins d'environ 7 minutes, sans compter le chargement des vélos. J'ai supposé 3 minutes.
 2. **Les stations pleines comptent :** éviter un retour refusé doit valoir au moins 65 % d'un départ refusé.
 
-Même alors, une équipe de midi vaut 942 $ pour un prix de 900 $. C'est une seconde étape à tester, pas une évidence.
+Chaque seuil suppose que l'autre condition est pleinement remplie.
+
+**Battre la nuit ne suffit pas : il faut aussi valoir son prix.** Avec des arrêts de 3 minutes et un retour qui compte autant qu'un départ, une équipe de midi vaut 942 $, pour un prix de 900 $. La marge est mince :
+
+- si un retour vaut moins d'environ 87 % d'un départ, elle passe sous 900 $ ; à 65 %, elle ne vaut plus que 831 $, comme une équipe de nuit de plus ;
+- si l'arrêt dure 5 minutes au lieu de 3, elle perd environ 50 $ (mesuré avec les tournées simples), et passe aussi sous 900 $.
+
+C'est une seconde étape à tester, pas une évidence.
 
 ## 3. Ce qu'on peut croire, et ce qu'on ne sait pas
 
-**Les prévisions tiennent sur une année nouvelle.** Le modèle a appris sur 2023 à 2025, puis je l'ai testé une seule fois sur 2026. Par station et par jour, il se trompe de 18,6 %, contre 40,3 % pour une prévision simple fondée sur les moyennes passées. Il fait mieux tous les mois.
+**Les prévisions tiennent sur une année nouvelle.** Le modèle a appris sur 2023 à 2025, puis je l'ai testé une seule fois sur 2026. Par station et par jour, il se trompe de 18,6 %. Pour comparer, j'ai deux prévisions simples :
 
-**Erreur par station et par jour, 2026**
+| Prévision | Erreur par station et par jour, 2026 |
+|---|---|
+| **Modèle** | **18,6 %** |
+| Moyenne des 7 derniers jours, à la même heure | 23,0 % |
+| Moyenne des années passées, pour le même mois, le même jour de la semaine et la même heure | 40,3 % |
 
-![L'erreur du modèle va de 17 à 25 % selon le mois, celle de la prévision simple de 36 à 59 %.](images/erreur_mois.png)
+La deuxième est la plus juste pour juger le modèle, car elle voit comme lui la demande récente. Je l'ai ajoutée après le test, sans rien changer au modèle. Il fait mieux que les deux tous les mois.
+
+**Erreur par station et par jour, d'avril à octobre 2026**
+
+![D'avril à octobre, l'erreur du modèle va de 17 à 25 % selon le mois, celle de la moyenne des années passées de 36 à 59 %.](images/erreur_mois.png)
+
+De janvier à mars, quand les trajets sont rares, l'erreur du modèle est de 28 à 33 %.
 
 Une heure précise reste difficile à prévoir : 52,5 % d'erreur, soit 1,16 vélo en moyenne. Le hasard seul laisserait environ 38 % d'erreur à un modèle parfait.
 
@@ -75,7 +94,7 @@ Une heure précise reste difficile à prévoir : 52,5 % d'erreur, soit 1,16 vél
 
 - **Ce que BIXI fait déjà.** Les données publiques montrent les trajets, pas les camions. J'ai supposé 11 000 vélos en circulation, le prix d'une équipe et la durée d'un arrêt.
 - **La demande cachée.** Un client qui renonce devant une station vide n'apparaît pas dans les données.
-- **L'effet d'une météo mal annoncée.** Les tests utilisent la météo réelle. Avec les prévisions de la veille, l'erreur serait sans doute plus forte.
+- **L'effet d'une météo mal annoncée.** Les tests utilisent la météo réelle. Avec une météo annoncée, l'erreur serait plus forte. En donnant au modèle la météo de la veille, un cas volontairement pessimiste, elle passe de 18,6 à 26,0 % par jour.
 
 ## Ce que BIXI devrait faire
 
@@ -84,11 +103,13 @@ Trois chiffres que BIXI connaît ou peut mesurer suffisent pour décider : le pr
 | Ce que BIXI constate | Ce que je recommande |
 |---|---|
 | Une équipe coûte entre 940 et 1 390 $ environ | S'arrêter à 20 équipes la nuit |
-| Elle coûte entre 780 et 940 $, mais l'une des conditions de midi n'est pas remplie | S'arrêter aussi à 20 équipes la nuit |
-| Elle coûte moins de 940 $, et les deux conditions de midi sont remplies | Ajouter 10 équipes à midi |
-| Elle coûte moins de 780 $, mais l'une des conditions de midi n'est pas remplie | Ajouter les 10 équipes la nuit |
+| Elle coûte moins de 940 $, et les arrêts de jour durent environ 3 minutes | Ajouter 10 équipes à midi |
+| Elle coûte entre 780 et 940 $, mais les arrêts de jour dépassent 7 minutes | S'arrêter aussi à 20 équipes la nuit |
+| Elle coûte moins de 780 $, mais les arrêts de jour dépassent 7 minutes | Ajouter les 10 équipes la nuit |
 
-Ces seuils supposent 2 $ par client sauvé. Le [tableau de bord](../dashboard/) permet de changer ces montants.
+Entre 3 et 7 minutes, midi bat encore la nuit, mais le seuil de 940 $ baisse d'environ 25 $ par minute.
+
+**Cette grille suppose qu'un retour sauvé vaut autant qu'un départ sauvé, soit 2 $.** S'il vaut moins, les seuils changent : à 65 %, les 10 équipes suivantes ne valent plus qu'environ 830 $ chacune, la nuit comme à midi. Le [tableau de bord](../dashboard/) refait le calcul avec les montants de BIXI.
 
 **Premier pas :** un essai à midi, limité à Ville-Marie, où l'effet est le plus grand. Il faudrait y mesurer la durée des arrêts et les stations pleines, et surveiller les stations vides à Rosemont et au Plateau.
 
@@ -114,7 +135,7 @@ La raison : à Montréal, une station chargée une semaine le reste la suivante 
 | Étape | Question | Ce que j'ai fait | Résultat |
 |---|---|---|---|
 | **Définir** | Quel est le problème ? | Choisir une mesure unique : les clients perdus, soit les départs et les retours refusés | Sans équipe, 29 262 clients perdus par jour en 2026 |
-| **Mesurer** | Que sait-on de la demande ? | Nettoyer 52,6 millions de trajets, puis prévoir la demande par station et par heure | 18,6 % d'erreur par station et par jour, contre 40,3 % pour une prévision simple |
+| **Mesurer** | Que sait-on de la demande ? | Nettoyer 52,6 millions de trajets, puis prévoir la demande par station et par heure | 18,6 % d'erreur par station et par jour, contre 23,0 % pour la moyenne des 7 derniers jours |
 | **Analyser** | Qu'est-ce qui limite le système ? | Desserrer une contrainte à la fois | D'abord le temps des camions ; une fois la nuit bien faite, la journée |
 | **Améliorer** | Que changer ? | Simuler le nombre d'équipes et leur horaire, choisis sur 2025 et mesurés sur 2026 | 20 équipes la nuit, puis 10 à midi sous conditions |
 | **Contrôler** | Comment vérifier que ça tient ? | À faire par BIXI : rien n'a encore été testé sur le terrain | Suivre la durée des arrêts, les stations vides et pleines par arrondissement, et l'erreur de prévision chaque mois |

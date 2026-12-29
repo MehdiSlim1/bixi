@@ -334,7 +334,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Test à part : au-delà de 7 minutes par arrêt, midi ne vaut plus la peine'"
+                  "Value": "'Test à part : midi perd son avantage vers 7 minutes par arrêt en 2026, 13 en 2025'"
                 }
               }
             },

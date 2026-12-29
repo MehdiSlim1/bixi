@@ -6,6 +6,8 @@
 
 Dans la simulation de la saison 2026, 20 équipes la nuit réduisent de 47,9 % les clients perdus par rapport à aucune équipe. Les vraies tournées de BIXI ne sont pas publiques : ce chiffre n'est donc pas un gain par rapport à BIXI.
 
+Le prix d'une équipe, 900 $, est mon estimation. Les 2 $ par client sauvé comptent aussi les retours évités, qui ne rapportent pas d'argent : sans eux, 20 équipes ne couvrent pas leur prix.
+
 **[Lire le rapport](docs/rapport.md)**
 
 **Le problème, un matin de semaine de 7 h à 10 h :** les stations orange se vident, les bleues se remplissent.
@@ -21,9 +23,9 @@ Dans la simulation de la saison 2026, 20 équipes la nuit réduisent de 47,9 % l
 | Étape | Question | Résultat | Outils |
 |---|---|---|---|
 | Nettoyage | Peut-on se fier aux données ? | 52,6 millions de trajets, de 2023 à 2026, avec des stations suivies malgré leurs changements de nom | DuckDB, SQL |
-| [Prévision](docs/bilan_couche1.md) | Combien de vélos partiront et arriveront demain ? | 18,6 % d'erreur par station et par jour, contre 40,3 % pour une prévision simple | LightGBM |
+| [Prévision](docs/bilan_couche1.md) | Combien de vélos partiront et arriveront demain ? | 18,6 % d'erreur par station et par jour, contre 23,0 % pour la moyenne des 7 derniers jours et 40,3 % pour celle des années passées | LightGBM |
 | [Tournées de nuit](docs/bilan_couche2.md) | Quels vélos déplacer, avec quels trajets ? | 47,9 % de clients perdus en moins avec 20 équipes | OR-Tools |
-| [Simulation du jour](docs/bilan_couche3.md) | Vaut-il mieux garder des équipes pour la journée ? | Avec 30 équipes, en garder 10 pour midi réduit les clients perdus de 5,0 % par rapport à 30 la nuit | SimPy |
+| [Simulation du jour](docs/bilan_couche3.md) | Vaut-il mieux garder des équipes pour la journée ? | Avec 30 équipes, en garder 10 pour midi réduit les clients perdus de 5,0 % par rapport à 30 la nuit (mesure officielle, tournées simples), et de 7,2 % avec les tournées OR-Tools, testées ensuite | SimPy |
 | [Tableau de bord](dashboard/) | Que change le prix d'une équipe ? | Quatre pages, avec des réglages à modifier soi-même | Power BI |
 
 Un « client perdu » trouve une station vide au départ, ou pleine au retour.
@@ -42,7 +44,7 @@ La première page est en haut de ce document. Voici les trois autres.
 
 **Peut-on s'y fier ?** Les prévisions face à la réalité, les intervalles et les limites.
 
-![Page « Peut-on s'y fier ? » : 18,6 % d'erreur par station et par jour pour le modèle, contre 40,3 % pour la prévision simple.](docs/images/tableau_confiance.png)
+![Page « Peut-on s'y fier ? » : 18,6 % d'erreur par station et par jour pour le modèle, contre 40,3 % pour la moyenne des années passées.](docs/images/tableau_confiance.png)
 
 ## Comment les résultats ont été vérifiés
 
@@ -72,7 +74,7 @@ Le projet a été développé sous Windows. Les données et la base sont trop lo
    .venv312\Scripts\python -m pip install -r requirements-tournees.txt
    ```
 
-3. **Lancer les scripts depuis la racine, dans l'ordre de leur numéro.** Les scripts 26, 27 et 29 à 35 utilisent `.venv312`, les autres `.venv`. Les commandes exactes, avec leurs options, sont en tête de chaque script. Certains calculs durent plusieurs heures.
+3. **Lancer les scripts depuis la racine, dans l'ordre de leur numéro.** Les scripts 26, 27, 29 à 35 et 41 utilisent `.venv312`, les autres `.venv`. Les commandes exactes, avec leurs options, sont en tête de chaque script. Certains calculs durent plusieurs heures.
 
 | Scripts | Contenu |
 |---|---|
@@ -81,6 +83,7 @@ Le projet a été développé sous Windows. Les données et la base sont trop lo
 | 20 à 29 | Tournées de nuit, coûts et goulot |
 | 30 à 35 | Tournée de jour et imprévus |
 | 36 à 39 | Données du tableau de bord et graphiques du rapport |
+| 40 et 41 | Vérifications finales : prévision simple récente, météo, seuils de midi, utilité du modèle pour les tournées |
 
 ## À propos
 

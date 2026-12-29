@@ -10,7 +10,9 @@ Avec 30 équipes, en mettre 10 à midi au lieu de la nuit réduit les clients pe
 
 Ce gain a deux conditions :
 - **les arrêts de jour restent courts :** moins d'environ 7 minutes, sans compter le chargement ;
-- **les retours refusés comptent :** midi évite des stations pleines, mais laisse un peu plus de stations vides que la nuit.
+- **les retours refusés comptent :** midi évite des stations pleines, mais laisse plus de stations vides que la nuit.
+
+Ces conditions disent quand midi bat la nuit, pas quand il vaut son prix. À 900 $ par équipe et 2 $ par départ sauvé, il faut en plus qu'un retour vaille environ 87 % d'un départ, avec des arrêts de 3 minutes (2026, OR-Tools, script 40).
 
 ## La méthode
 1. **Simulateur.** Les camions sont des processus SimPy sur une horloge unique ; les vrais trajets sont rejoués par le moteur de la couche 2. Pour les mêmes tournées de nuit, il redonne les résultats de la couche 2.

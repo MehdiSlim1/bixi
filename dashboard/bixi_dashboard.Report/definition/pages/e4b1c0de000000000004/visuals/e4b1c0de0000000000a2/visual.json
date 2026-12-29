@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Prévisions : départs de Montréal, 1er janvier au 31 octobre 2026, faites la veille à minuit par un modèle qui n'avait jamais vu 2026. Erreur : somme des écarts entre prévu et réel, divisée par le total des départs réels. Prévision simple : moyenne des années passées pour la même station, le même mois, le même jour de la semaine et la même heure.",
+                    "value": "Prévisions : départs de Montréal, 1er janvier au 31 octobre 2026, faites à minuit pour la journée qui commence, par un modèle qui n'avait jamais vu 2026. Erreur : somme des écarts entre prévu et réel, divisée par le total des départs réels. Prévision simple : moyenne des années passées pour la même station, le même mois, le même jour de la semaine et la même heure ; sans historique, moyenne du réseau. La moyenne des 7 derniers jours, ajoutée après le test, se trompe de 23,0 % par jour.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#616161"

@@ -1,27 +1,51 @@
 table demande_type
 	lineageTag: b1aa6372-3a3b-4363-b3a6-0c5b0c33f3c4
 
-	measure 'Départs par jour' =
+	measure 'Départs par jour' = DIVIDE(SUM(demande_type[departs]), [Jours de la demande])
+		formatString: #,0
+		lineageTag: af5ded4c-117e-4246-b516-d2ee1a394e19
+
+	measure 'Arrivées par jour' = DIVIDE(SUM(demande_type[arrivees]), [Jours de la demande])
+		formatString: #,0
+		lineageTag: 5cd06478-ccf9-41b5-b25f-68cc5a9fcf58
+
+	/// Moyenne de chaque station sur ses propres jours ouverts : sert au solde par station, pas aux totaux.
+	measure 'Départs par jour ouvert' =
 			
 			SUMX(
 			    SUMMARIZE(demande_type, demande_type[station_id], demande_type[heure]),
 			    DIVIDE(CALCULATE(SUM(demande_type[departs])), CALCULATE(SUM(demande_type[jours])))
 			)
 		formatString: #,0
-		lineageTag: af5ded4c-117e-4246-b516-d2ee1a394e19
+		lineageTag: 5c0e7a14-3d52-4b8f-a1c9-6f2b7d90e431
 
-	measure 'Arrivées par jour' =
+	/// Moyenne de chaque station sur ses propres jours ouverts : sert au solde par station, pas aux totaux.
+	measure 'Arrivées par jour ouvert' =
 			
 			SUMX(
 			    SUMMARIZE(demande_type, demande_type[station_id], demande_type[heure]),
 			    DIVIDE(CALCULATE(SUM(demande_type[arrivees])), CALCULATE(SUM(demande_type[jours])))
 			)
 		formatString: #,0
-		lineageTag: 5cd06478-ccf9-41b5-b25f-68cc5a9fcf58
+		lineageTag: 8f4d1b62-90ae-4c37-b5d8-1e3a6c72f054
+
+	/// Nombre de jours de la période choisie, quelles que soient les stations et les heures.
+	measure 'Jours de la demande' =
+			
+			CALCULATE(
+			    SUMX(
+			        SUMMARIZE(demande_type, demande_type[mois], demande_type[type_jour]),
+			        CALCULATE(MAX(demande_type[jours]))
+			    ),
+			    REMOVEFILTERS(stations),
+			    REMOVEFILTERS(demande_type[station_id], demande_type[heure])
+			)
+		formatString: #,0
+		lineageTag: d27b9e05-6a41-4f1d-8c36-b94e05a7f218
 
 	measure 'Solde en part de la capacité' =
 			
-			DIVIDE([Arrivées par jour] - [Départs par jour], SUM(stations[capacite]))
+			DIVIDE([Arrivées par jour ouvert] - [Départs par jour ouvert], SUM(stations[capacite]))
 		formatString: 0\ %;-0\ %;0\ %
 		lineageTag: 2c94c016-2e28-4402-baab-e21b96bfdc9b
 

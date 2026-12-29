@@ -29,7 +29,7 @@ Du 25 avril au 31 octobre (190 jours), clients perdus par station et par jour :
 | Sans limite (replacement parfait) | 9,46 | 9,46 | 65,7 % |
 
 - L'essentiel du gain vient de savoir où déplacer les vélos : la règle simple atteint déjà 33,3 % à 15 camions. OR-Tools perd 4,1 % de clients de moins qu'elle, fait mieux 99 % des jours et roule 17 % de moins (394 km par nuit contre 474).
-- Le résultat tient quand on change les hypothèses (2025, règle simple, 15 camions) : baisse de 31 à 33 % avec 10 000 ou 12 600 vélos, ou en comptant double un retour refusé.
+- Le résultat tient quand on change les hypothèses (2025, règle simple, 15 camions) : baisse de 31 à 33 % avec 10 000 ou 12 600 vélos, et de 35 % en comptant double un retour refusé.
 
 ## Combien de camions ?
 Un camion coûte environ 900 $ par nuit avec deux personnes, ou 500 $ avec une seule. Ce sont des estimations : BIXI ne publie pas ce coût.
@@ -50,6 +50,14 @@ On desserre une seule contrainte à la fois (2025, règle simple), et on mesure 
 | 12 600 vélos | −4,0 % (pire) | −2,3 % (pire) |
 
 - Avec 15 camions, le goulot est le temps des camions. Améliorer la prévision ou ajouter des vélos n'aiderait presque pas, ou nuirait.
+- **Le modèle de la couche 1 aide peu les tournées** (scripts 40 et 41, ajoutés après les mesures). Avec la règle simple, on remplace seulement ses prévisions par la moyenne des 7 derniers jours à la même heure. Clients perdus par station et par jour :
+
+| Camions | 2025, modèle | 2025, moyenne 7 jours | 2026, modèle | 2026, moyenne 7 jours | Baisse grâce au modèle, 2025 / 2026 |
+|---|---|---|---|---|---|
+| 15 | 19,54 | 19,58 | 18,38 | 18,47 | 0,2 % / 0,5 % |
+| 20 | 16,69 | 16,85 | 15,58 | 15,80 | 0,9 % / 1,4 % |
+| 30 | 13,32 | 13,60 | 11,94 | 12,28 | 2,0 % / 2,7 % |
+
 - Une fois les camions réglés, le goulot est la journée : 82 % des pertes restantes arrivent après midi, avec un sommet de 17 h à 23 h, et 67 % des retours refusés sont à Ville-Marie.
 
 ## Limites

@@ -79,7 +79,7 @@ def erreur_mois(con):
         """
     ).fetchall()
     fig, ax = plt.subplots(figsize=(8.5, 3.4))
-    for k, (nom, couleur) in enumerate((("Modèle", FONCE), ("Prévision simple", CLAIR))):
+    for k, (nom, couleur) in enumerate((("Modèle", FONCE), ("Moyenne des années passées", CLAIR))):
         barres = ax.bar([i + (k - 0.5) * 0.38 for i in range(len(lignes))], [x[k + 1] for x in lignes], width=0.36, color=couleur, label=nom)
         ax.bar_label(barres, [f"{x[k + 1]:.0f} %" for x in lignes], padding=3, fontsize=10)
     ax.set_xticks(range(len(lignes)), [x[0] for x in lignes])
