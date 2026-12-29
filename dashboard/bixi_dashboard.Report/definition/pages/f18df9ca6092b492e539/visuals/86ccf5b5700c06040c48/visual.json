@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "86ccf5b5700c06040c48",
+  "position": {
+    "x": 32,
+    "y": 1224,
+    "z": 6000,
+    "height": 48,
+    "width": 1856,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Solde : arrivées moins départs, en part du nombre de places. Trajets observés à Montréal et en banlieue, 15 avril au 31 octobre 2026 ; ils contiennent l'effet du rééquilibrage de BIXI, donc un solde peut dépasser 100 %. Stations de moins de 30 jours et heures d'événement exclues.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#616161"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

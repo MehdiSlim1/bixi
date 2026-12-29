@@ -12,3 +12,8 @@ __pycache__/
 # Fichiers locaux
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Power BI : cache des données et réglages propres à l'ordinateur
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+

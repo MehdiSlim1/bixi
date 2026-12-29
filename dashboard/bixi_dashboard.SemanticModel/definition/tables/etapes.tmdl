@@ -1,0 +1,48 @@
+table etapes
+	lineageTag: def88bc9-8fcd-44d9-997c-cca9f10bbdb4
+
+	column ordre
+		dataType: int64
+		lineageTag: 54009258-174b-44b6-b14b-5d96f5af7b3a
+		summarizeBy: none
+		sourceColumn: [ordre]
+
+		annotation SummarizationSetBy = User
+
+	column étape
+		dataType: string
+		lineageTag: d4c92339-7009-4de5-befb-1eba6ea3eedb
+		summarizeBy: none
+		sourceColumn: [étape]
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column de
+		dataType: int64
+		lineageTag: 1bb6651c-653a-417c-b0c2-97e4d856ea74
+		summarizeBy: none
+		sourceColumn: [de]
+
+		annotation SummarizationSetBy = User
+
+	column vers
+		dataType: int64
+		lineageTag: e160aa10-dd0e-43a4-bc21-ece3f5ba796e
+		summarizeBy: none
+		sourceColumn: [vers]
+
+		annotation SummarizationSetBy = User
+
+	column equipes_ajoutees
+		dataType: int64
+		lineageTag: 3bc53e73-cd18-46db-b19a-37cdd774fc65
+		summarizeBy: none
+		sourceColumn: [equipes_ajoutees]
+
+		annotation SummarizationSetBy = User
+
+	partition etapes = calculated
+		mode: import
+		source = DATATABLE("ordre", INTEGER, "étape", STRING, "de", INTEGER, "vers", INTEGER, "equipes_ajoutees", INTEGER, {{1, "0 à 5", 1, 2, 5}, {2, "5 à 10", 2, 3, 5}, {3, "10 à 15", 3, 4, 5}, {4, "15 à 20", 4, 5, 5}, {5, "20 à 30, la nuit", 5, 6, 10}, {6, "20 à 30, à midi", 5, 7, 10}})
+

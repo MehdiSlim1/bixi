@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e3b1c0de0000000000a2",
+  "position": {
+    "x": 32,
+    "y": 1224,
+    "z": 6000,
+    "height": 48,
+    "width": 1856,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Simulation, Montréal, 25 avril au 31 octobre 2026, tournées OR-Tools. Valeur nette : valeur donnée aux clients sauvés, moins le prix des équipes. Ce n'est pas un profit : un retour sauvé ne rapporte pas d'argent. 900 $ : notre estimation, BIXI ne publie pas ce coût. 2 $ : revenu moyen par trajet de BIXI en 2024. Avec des tournées plus simples, les 10 équipes de midi couvrent tout juste leur prix.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#616161"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

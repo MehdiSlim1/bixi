@@ -1,0 +1,147 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "demande_type.départs_par_jour": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "demande_type",
+			          "ConceptualProperty": "Départs par jour"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Départs par jour, aux heures choisies": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Départs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "demande_type.vélos_partis_et_non_remplacés": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "demande_type",
+			          "ConceptualProperty": "Vélos partis et non remplacés"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vélos partis et non remplacés, par jour": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "demande_type.stations_qui_se_vident": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "demande_type",
+			          "ConceptualProperty": "Stations qui se vident"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Stations qui se vident d'au moins 50 %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "demande_type.stations_qui_se_remplissent": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "demande_type",
+			          "ConceptualProperty": "Stations qui se remplissent"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Stations qui se remplissent d'au moins 50 %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "demande_type.solde_en_part_de_la_capacité": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "demande_type",
+			          "ConceptualProperty": "Solde en part de la capacité"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Solde": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "demande_type.arrivées_par_jour": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "demande_type",
+			          "ConceptualProperty": "Arrivées par jour"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Arrivées": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

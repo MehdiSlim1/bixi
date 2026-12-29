@@ -1,0 +1,119 @@
+table demande_type
+	lineageTag: b1aa6372-3a3b-4363-b3a6-0c5b0c33f3c4
+
+	measure 'Départs par jour' =
+			
+			SUMX(
+			    SUMMARIZE(demande_type, demande_type[station_id], demande_type[heure]),
+			    DIVIDE(CALCULATE(SUM(demande_type[departs])), CALCULATE(SUM(demande_type[jours])))
+			)
+		formatString: #,0
+		lineageTag: af5ded4c-117e-4246-b516-d2ee1a394e19
+
+	measure 'Arrivées par jour' =
+			
+			SUMX(
+			    SUMMARIZE(demande_type, demande_type[station_id], demande_type[heure]),
+			    DIVIDE(CALCULATE(SUM(demande_type[arrivees])), CALCULATE(SUM(demande_type[jours])))
+			)
+		formatString: #,0
+		lineageTag: 5cd06478-ccf9-41b5-b25f-68cc5a9fcf58
+
+	measure 'Solde en part de la capacité' =
+			
+			DIVIDE([Arrivées par jour] - [Départs par jour], SUM(stations[capacite]))
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 2c94c016-2e28-4402-baab-e21b96bfdc9b
+
+	measure 'Vélos partis et non remplacés' = SUMX(VALUES(stations[station_id]), MAX([Départs par jour] - [Arrivées par jour], 0))
+		formatString: #,0
+		lineageTag: 2de67257-7f0e-4859-8e73-acf18a9fb5b6
+
+	measure 'Stations qui se vident' = COUNTROWS(FILTER(VALUES(stations[station_id]), [Solde en part de la capacité] <= -0.5)) + 0
+		formatString: #,0
+		lineageTag: 24a7a1f3-2bcb-41a1-818d-aa2d783dd17a
+
+	measure 'Stations qui se remplissent' = COUNTROWS(FILTER(VALUES(stations[station_id]), [Solde en part de la capacité] >= 0.5)) + 0
+		formatString: #,0
+		lineageTag: fc64388f-37aa-468e-8b1e-0ed85b48cf39
+
+	column station_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 95bef294-0891-48a1-a5e1-7af908646a2f
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 8de70643-736d-41e9-82bb-7f1303b787eb
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	column type_jour
+		dataType: string
+		lineageTag: 92e3109f-11fc-43a7-9120-47cae2182f7d
+		summarizeBy: none
+		sourceColumn: type_jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column heure
+		dataType: int64
+		formatString: 0
+		lineageTag: 38c5bde1-b5e2-40b8-b9da-020f7fd210de
+		summarizeBy: none
+		sourceColumn: heure
+
+		annotation SummarizationSetBy = User
+
+	column departs
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b548765-632a-4f8d-af4d-6f056608eeea
+		summarizeBy: sum
+		sourceColumn: departs
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrivees
+		dataType: int64
+		formatString: 0
+		lineageTag: c0d0eb94-9eb3-4520-8999-f96967326dc2
+		summarizeBy: sum
+		sourceColumn: arrivees
+
+		annotation SummarizationSetBy = Automatic
+
+	column jours
+		dataType: int64
+		formatString: 0
+		lineageTag: 44ca8ef1-bb5b-499d-a3d3-c4900caf42f4
+		summarizeBy: sum
+		sourceColumn: jours
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom du mois' = SWITCH(demande_type[mois], 4, "Avril", 5, "Mai", 6, "Juin", 7, "Juillet", 8, "Août", 9, "Septembre", 10, "Octobre")
+		dataType: string
+		lineageTag: 6b0e2f4a-7c1d-4e55-9a37-2d8f1c94be60
+		summarizeBy: none
+		sortByColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+	partition demande_type = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierDonnees & "demande_type.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

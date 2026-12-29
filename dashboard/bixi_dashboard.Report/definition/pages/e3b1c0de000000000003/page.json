@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "e3b1c0de000000000003",
+  "displayName": "Le coût",
+  "displayOption": "FitToPage",
+  "height": 1280,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "e3b1c0de0000000000b3",
+      "target": "e3b1c0de0000000000d3",
+      "type": "NoFilter"
+    }
+  ],
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F5F7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "bixi_dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "46503133-008f-431b-9cc8-6a4f08f56847"
+  }
+}

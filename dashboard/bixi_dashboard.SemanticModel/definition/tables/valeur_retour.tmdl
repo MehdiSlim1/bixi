@@ -1,0 +1,21 @@
+table valeur_retour
+	lineageTag: 7bb4b9ff-48fd-4c64-b9fc-7e1b1cb8fead
+
+	column 'Valeur retour'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 199e6a6d-d6e2-40e8-ad3d-e1169ee660a2
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition valeur_retour = calculated
+		mode: import
+		source = GENERATESERIES(0.0, 4.0, 0.5)
+

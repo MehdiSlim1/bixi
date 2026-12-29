@@ -1,0 +1,42 @@
+table duree_arrets
+	lineageTag: dd5fa8f1-8186-412c-8cd0-9f18c80612e4
+
+	measure 'Baisse selon la durée' = SUM(duree_arrets[baisse])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: cc63dc66-d7d6-4ebd-9208-a64aa5ff9c18
+
+	column annee
+		dataType: string
+		lineageTag: f2e16034-3dee-4f49-b3c0-ef7c34d07975
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	column minutes_arret
+		dataType: int64
+		formatString: 0
+		lineageTag: 690969f1-df51-467f-a10e-eea1cf15cc85
+		summarizeBy: none
+		sourceColumn: minutes_arret
+
+		annotation SummarizationSetBy = User
+
+	column baisse
+		dataType: double
+		lineageTag: 42fe3579-9586-4bd5-951a-8e35af4cb7a6
+		summarizeBy: none
+		sourceColumn: baisse
+
+		annotation SummarizationSetBy = User
+
+	partition duree_arrets = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierDonnees & "duree_arrets.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

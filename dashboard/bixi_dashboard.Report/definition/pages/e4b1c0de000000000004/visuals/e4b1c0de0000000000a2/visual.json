@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e4b1c0de0000000000a2",
+  "position": {
+    "x": 32,
+    "y": 1224,
+    "z": 6000,
+    "height": 48,
+    "width": 1856,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Prévisions : départs de Montréal, 1er janvier au 31 octobre 2026, faites la veille à minuit par un modèle qui n'avait jamais vu 2026. Erreur : somme des écarts entre prévu et réel, divisée par le total des départs réels. Prévision simple : moyenne des années passées pour la même station, le même mois, le même jour de la semaine et la même heure.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#616161"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

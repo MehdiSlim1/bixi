@@ -1,0 +1,21 @@
+table valeur_depart
+	lineageTag: 42e091f6-f698-4c91-82ed-13eda6c989bf
+
+	column 'Valeur départ'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 427c496d-b3fa-489c-87ee-d1770d3dac8f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition valeur_depart = calculated
+		mode: import
+		source = GENERATESERIES(0.0, 6.0, 0.5)
+

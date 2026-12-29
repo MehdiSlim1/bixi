@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e2b1c0de0000000000a2",
+  "position": {
+    "x": 32,
+    "y": 1224,
+    "z": 6000,
+    "height": 48,
+    "width": 1856,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Simulation, Montréal, 25 avril au 31 octobre 2026, environ 64 000 départs demandés par jour, tournées OR-Tools. Client perdu : départ refusé (station vide) ou retour refusé (station pleine : le vélo va à la station libre la plus proche). Équipe : un camion de 40 vélos, 6 heures. Mesure officielle, avec des tournées plus simples : 5,0 % grâce à midi, au lieu de 7,2 %. Les vraies tournées de BIXI sont inconnues.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#616161"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

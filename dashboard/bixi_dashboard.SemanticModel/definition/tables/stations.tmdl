@@ -1,0 +1,85 @@
+table stations
+	lineageTag: ea0f79d6-8509-4c26-9f4d-e8a0c8d4129c
+
+	column station_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 851dd8c3-91d4-4cd7-a3c3-fb5e68853143
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom
+		dataType: string
+		lineageTag: 0d2f33a4-ec73-4307-ba58-4bcb7f6b6b7f
+		summarizeBy: none
+		sourceColumn: nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrondissement
+		dataType: string
+		lineageTag: b10c13e2-52b7-435e-b1be-7ccda9f8ef89
+		summarizeBy: none
+		sourceColumn: arrondissement
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: e4c3d4c2-e3dd-4187-98a2-3f2db10684ae
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 98713f5f-8dc5-448e-a17c-7c091ccd4887
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column capacite
+		dataType: int64
+		formatString: 0
+		lineageTag: 04d101b9-e036-4ea4-9e59-45b423fb95f3
+		summarizeBy: sum
+		sourceColumn: capacite
+
+		annotation SummarizationSetBy = User
+
+	column capacite_estimee
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2543be6f-25d7-44f1-b162-c041eb7d9531
+		summarizeBy: none
+		sourceColumn: capacite_estimee
+
+		annotation SummarizationSetBy = Automatic
+
+	column jours_actifs
+		dataType: int64
+		formatString: 0
+		lineageTag: e7a809e6-4fa0-40dc-9ec3-cb4864b86fc7
+		summarizeBy: none
+		sourceColumn: jours_actifs
+
+		annotation SummarizationSetBy = Automatic
+
+	partition stations = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierDonnees & "stations.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

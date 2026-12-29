@@ -1,0 +1,21 @@
+table prix_equipe
+	lineageTag: d4a7d990-2209-42b6-8b53-dbd94a2fa404
+
+	column Prix
+		dataType: int64
+		formatString: #,0
+		lineageTag: e12342b1-2316-4818-b204-b098083883b2
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition prix_equipe = calculated
+		mode: import
+		source = GENERATESERIES(300, 1500, 50)
+

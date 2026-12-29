@@ -1,0 +1,78 @@
+table gains_midi
+	lineageTag: 4dbc6f65-a695-464f-90ce-899de4a2b893
+
+	measure 'Borne basse' = SUM(gains_midi[bas])
+		formatString: 0.0\ %
+		lineageTag: f78a72c0-e20e-4200-b53a-cecef638085b
+
+	measure 'Intervalle à 95 %' = SUM(gains_midi[etendue])
+		formatString: 0.0\ %
+		lineageTag: ee1eed8c-f1c0-44a2-bdb8-892fa79cef3c
+
+	column ordre
+		dataType: int64
+		lineageTag: 9a34a4e4-68a3-4b72-a9e3-b250a50fae77
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column mesure
+		dataType: string
+		lineageTag: 146dd6cd-df8a-4b2c-b6ac-fb3adf1003ab
+		summarizeBy: none
+		sourceColumn: mesure
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column gain
+		dataType: double
+		lineageTag: e3f59c44-6ffc-41c8-8f37-d2743ae27ce4
+		summarizeBy: none
+		sourceColumn: gain
+
+		annotation SummarizationSetBy = User
+
+	column bas
+		dataType: double
+		lineageTag: f76d3e11-79c3-48de-9d26-6dcecd67fa3e
+		summarizeBy: none
+		sourceColumn: bas
+
+		annotation SummarizationSetBy = User
+
+	column haut
+		dataType: double
+		lineageTag: 1f0567a3-83ea-426e-b78f-1c2b252b35ad
+		summarizeBy: none
+		sourceColumn: haut
+
+		annotation SummarizationSetBy = User
+
+	column etendue
+		dataType: double
+		lineageTag: 89cffb0e-4a61-4c75-9249-4bb7187d4c8a
+		summarizeBy: none
+		sourceColumn: etendue
+
+		annotation SummarizationSetBy = User
+
+	column Libellé = gains_midi[mesure] & " : " & SUBSTITUTE(FORMAT(100 * gains_midi[gain], "0.0", "en-US"), ".", ",") & " %"
+		dataType: string
+		lineageTag: a2a9effc-b17b-4528-a07a-4717d704a77f
+		summarizeBy: none
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	partition gains_midi = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierDonnees & "gains_midi.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

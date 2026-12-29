@@ -1,0 +1,178 @@
+table clients_perdus
+	lineageTag: fc434db6-24dc-46cd-95f9-fa8da5aada1d
+
+	measure 'Jours de la période' = SUMX(CALCULATETABLE(SUMMARIZE(clients_perdus, clients_perdus[mois], clients_perdus[type_jour]), ALLEXCEPT(clients_perdus, clients_perdus[mois], clients_perdus[nom_mois], clients_perdus[type_jour])), CALCULATE(MAX(clients_perdus[jours_periode]), ALLEXCEPT(clients_perdus, clients_perdus[mois], clients_perdus[type_jour])))
+		formatString: #,0
+		lineageTag: 5c7a66ad-b673-48f7-87e8-673fd33e4d4c
+
+	measure 'Départs refusés par jour' = DIVIDE(SUM(clients_perdus[departs_refuses]), [Jours de la période])
+		formatString: #,0
+		lineageTag: 0e43c8b1-4d55-4bd2-a96c-0a0928d5d4f3
+
+	measure 'Retours refusés par jour' = DIVIDE(SUM(clients_perdus[retours_refuses]), [Jours de la période])
+		formatString: #,0
+		lineageTag: 2c1ac6ae-32b3-4a2a-a81b-6e251c9aa964
+
+	measure 'Clients perdus par jour' = [Départs refusés par jour] + [Retours refusés par jour]
+		formatString: #,0
+		lineageTag: 36bad77f-f1be-418d-a5a7-bc1b2f89fdbe
+
+	measure 'Perdus sans équipe' = CALCULATE([Clients perdus par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = 1)
+		formatString: #,0
+		lineageTag: 5c1700b3-7e39-44c6-b32f-562865bc691b
+
+	measure 'Perdus, 30 la nuit' = CALCULATE([Clients perdus par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = 6)
+		formatString: #,0
+		lineageTag: 94560165-2833-4bcf-b07f-51556d834463
+
+	measure 'Perdus, 20 la nuit + 10 à midi' = CALCULATE([Clients perdus par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = 7)
+		formatString: #,0
+		lineageTag: 86dcfd72-e0f2-4a84-af0a-1fbaa817c09c
+
+	measure 'Clients sauvés par jour grâce à midi' = [Perdus, 30 la nuit] - [Perdus, 20 la nuit + 10 à midi]
+		formatString: #,0
+		lineageTag: 714d6e40-d61b-4ca4-bfae-f91460d60e08
+
+	measure 'Écart entre midi et nuit' = ABS([Clients sauvés par jour grâce à midi])
+		formatString: #,0
+		lineageTag: 51067e5a-de42-4934-bfa3-dee3480b8680
+
+	measure 'Baisse grâce à midi' = DIVIDE([Clients sauvés par jour grâce à midi], [Perdus, 30 la nuit])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: aaf13a7c-7f78-437b-a966-fcc259e7d447
+
+	measure 'Prix choisi' = SELECTEDVALUE(prix_equipe[Prix], 900)
+		formatString: #,0\ $;-#,0\ $;0\ $
+		lineageTag: 12e16185-2021-4e46-b12a-d34e8d1e13eb
+
+	measure 'Départ choisi' = SELECTEDVALUE(valeur_depart[Valeur départ], 2)
+		formatString: 0.0
+		lineageTag: 6cc3cdf9-a999-4af3-8c9b-ed1a47b99b15
+
+	measure 'Retour choisi' = SELECTEDVALUE(valeur_retour[Valeur retour], 2)
+		formatString: 0.0
+		lineageTag: c8887b60-5a77-4b26-884a-f54d9f19f73b
+
+	measure 'Coût des équipes par jour' = SUMX(scenarios, scenarios[equipes_nuit] + scenarios[equipes_midi]) * [Prix choisi]
+		formatString: #,0\ $;-#,0\ $;0\ $
+		lineageTag: e439f12b-8259-4521-acae-ac7a341507b7
+
+	measure 'Valeur nette par jour' = (CALCULATE([Départs refusés par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = 1) * [Départ choisi] + CALCULATE([Retours refusés par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = 1) * [Retour choisi]) - ([Départs refusés par jour] * [Départ choisi] + [Retours refusés par jour] * [Retour choisi]) - [Coût des équipes par jour]
+		formatString: #,0\ $;-#,0\ $;0\ $
+		lineageTag: ba5624db-49bf-4abc-add1-4b7b12d4ef78
+
+	measure 'Valeur nette du meilleur choix' = MAXX(ALL(scenarios), [Valeur nette par jour])
+		formatString: #,0\ $;-#,0\ $;0\ $
+		lineageTag: 5331f602-bb97-4d0a-8f24-3afe0ba1f182
+
+	measure 'Meilleur choix' = MAXX(TOPN(1, ALL(scenarios), [Valeur nette par jour], DESC, scenarios[scenario_id], ASC), scenarios[scenario])
+		lineageTag: 206b5897-cdf2-42be-a787-408197e1c766
+
+	measure 'Avance sur le deuxième choix' = [Valeur nette du meilleur choix] - MINX(TOPN(2, ALL(scenarios), [Valeur nette par jour], DESC, scenarios[scenario_id], ASC), [Valeur nette par jour])
+		formatString: #,0\ $;-#,0\ $;0\ $
+		lineageTag: e3b0a8f8-90f5-4603-a5c8-68797572bad1
+
+	measure 'Avantage de midi' = (CALCULATE([Départs refusés par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = 6) * [Départ choisi] + CALCULATE([Retours refusés par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = 6) * [Retour choisi]) - (CALCULATE([Départs refusés par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = 7) * [Départ choisi] + CALCULATE([Retours refusés par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = 7) * [Retour choisi])
+		formatString: #,0\ $;-#,0\ $;0\ $
+		lineageTag: c6c0df50-a797-4582-9a6d-881ef27c8bd8
+
+	measure 'Valeur d''une équipe ajoutée' = SUMX(etapes, VAR de = etapes[de] VAR vers = etapes[vers] RETURN DIVIDE((CALCULATE([Départs refusés par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = de) * [Départ choisi] + CALCULATE([Retours refusés par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = de) * [Retour choisi]) - (CALCULATE([Départs refusés par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = vers) * [Départ choisi] + CALCULATE([Retours refusés par jour], REMOVEFILTERS(scenarios), scenarios[scenario_id] = vers) * [Retour choisi]), etapes[equipes_ajoutees]))
+		formatString: #,0\ $;-#,0\ $;0\ $
+		lineageTag: e14f4648-1402-49f0-958d-fbaf5b302475
+
+	measure 'Couleur de la valeur nette' = IF(SELECTEDVALUE(scenarios[scenario]) = [Meilleur choix], "#4A5560", "#A6ADB4")
+		lineageTag: 6f1d4148-2528-443a-80b3-17ad93a540d6
+
+	measure 'Couleur de l''étape' = IF([Valeur d'une équipe ajoutée] >= [Prix choisi], "#4A5560", "#A6ADB4")
+		lineageTag: 8b054f59-15ec-4d60-ae77-1cc551501bc6
+
+	column scenario_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 601d5fcd-c906-4702-8d02-161102337bcf
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = User
+
+	column station_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b51cb7d4-3a1c-4475-9748-1fba13e0a409
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = User
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: bf8ebd86-7887-4284-b9ca-ee3b595c96ee
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	column nom_mois
+		dataType: string
+		lineageTag: fa0fbd23-6fb0-41a0-8561-5b69c5113c05
+		summarizeBy: none
+		sourceColumn: nom_mois
+		sortByColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	column type_jour
+		dataType: string
+		lineageTag: c4ca5a5c-d8b6-42a8-8aea-25421f49ea09
+		summarizeBy: none
+		sourceColumn: type_jour
+
+		annotation SummarizationSetBy = User
+
+	column departs_refuses
+		dataType: int64
+		formatString: 0
+		lineageTag: f7653864-14a3-4637-9e2f-906b4e4e9185
+		summarizeBy: sum
+		sourceColumn: departs_refuses
+
+		annotation SummarizationSetBy = User
+
+	column retours_refuses
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f07d379-d0d8-447e-97ff-1e546c35b9ea
+		summarizeBy: sum
+		sourceColumn: retours_refuses
+
+		annotation SummarizationSetBy = User
+
+	column jours_station
+		dataType: int64
+		formatString: 0
+		lineageTag: 040e6aab-641f-4ff2-8170-72e4c24a4373
+		summarizeBy: sum
+		sourceColumn: jours_station
+
+		annotation SummarizationSetBy = User
+
+	column jours_periode
+		dataType: int64
+		formatString: 0
+		lineageTag: e08f8014-d3e5-4f2e-8bf7-1c9d0f16f975
+		summarizeBy: none
+		sourceColumn: jours_periode
+
+		annotation SummarizationSetBy = User
+
+	partition clients_perdus = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierDonnees & "clients_perdus.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,5 @@
+expression DossierDonnees = "C:\Users\mehdi\Documents\Projets\BIXI\Data\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 44ae51ad-dc88-4f06-9ce4-cd4887b11f83
+
+	annotation PBI_ResultType = Text
+

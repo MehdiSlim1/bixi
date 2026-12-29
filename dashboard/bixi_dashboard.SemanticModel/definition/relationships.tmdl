@@ -1,0 +1,17 @@
+relationship AutoDetected_77351217-9100-4731-9334-3ed5dd6d5944
+	fromColumn: demande_type.station_id
+	toColumn: stations.station_id
+
+relationship 162a5b4f-7376-48d4-8644-63dfc79b0c52
+	fromColumn: clients_perdus.station_id
+	toColumn: stations.station_id
+
+relationship 5531778b-41ed-48e2-bceb-8c31d42c7e4d
+	fromColumn: clients_perdus.scenario_id
+	toColumn: scenarios.scenario_id
+
+relationship d3853a5e-88ff-4fc7-9f37-a587eb5eafe6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: previsions_jour.jour
+	toColumn: LocalDateTable_b1c533d6-6c7d-43ae-8501-eb55eee9e7bc.Date
+

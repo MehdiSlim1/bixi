@@ -1,0 +1,49 @@
+table scenarios
+	lineageTag: 2b7d3972-d917-4caf-ae20-91e0aa714d2e
+
+	column scenario_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c5add18-c48e-4785-9f02-ed5089947014
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = User
+
+	column equipes_nuit
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a31f9b0-e022-4309-89bb-47ee7bae8d5d
+		summarizeBy: none
+		sourceColumn: equipes_nuit
+
+		annotation SummarizationSetBy = User
+
+	column equipes_midi
+		dataType: int64
+		formatString: 0
+		lineageTag: d4d8ed07-7676-4322-b883-10492dc15014
+		summarizeBy: none
+		sourceColumn: equipes_midi
+
+		annotation SummarizationSetBy = User
+
+	column scenario
+		dataType: string
+		lineageTag: d39446d8-5e22-4904-9184-88c6d61489d5
+		summarizeBy: none
+		sourceColumn: scenario
+		sortByColumn: scenario_id
+
+		annotation SummarizationSetBy = User
+
+	partition scenarios = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierDonnees & "scenarios.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

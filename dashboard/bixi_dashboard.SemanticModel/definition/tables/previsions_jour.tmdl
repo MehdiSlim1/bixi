@@ -1,0 +1,146 @@
+table previsions_jour
+	lineageTag: 5060dbeb-2c15-4118-9cff-f40ca028714f
+
+	measure 'Départs réels' = SUM(previsions_jour[reel])
+		formatString: #,0
+		lineageTag: 9efc9ba7-cce7-44e0-ada8-c958450fde1a
+
+	measure 'Départs prévus' = SUM(previsions_jour[prevu])
+		formatString: #,0
+		lineageTag: 8c4eabdd-5600-4720-b2e1-abbe5ca49e68
+
+	measure 'Erreur par jour' = DIVIDE(SUMX(previsions_jour, ABS(previsions_jour[reel] - previsions_jour[prevu])), SUM(previsions_jour[reel]))
+		formatString: 0.0\ %
+		lineageTag: 557166aa-f9b2-405f-9664-f39f32501a75
+
+	measure 'Erreur par jour, simple' = DIVIDE(SUMX(previsions_jour, ABS(previsions_jour[reel] - previsions_jour[prevu_simple])), SUM(previsions_jour[reel]))
+		formatString: 0.0\ %
+		lineageTag: a0d36b98-e466-41e7-a279-342630bfcf24
+
+	measure 'Erreur par heure' = DIVIDE(SUM(previsions_jour[erreur_heure]), SUM(previsions_jour[reel]))
+		formatString: 0.0\ %
+		lineageTag: 6a0d4a44-7b2a-43b6-8fe3-c9bc5c4a4e22
+
+	measure 'Erreur par heure, simple' = DIVIDE(SUM(previsions_jour[erreur_heure_simple]), SUM(previsions_jour[reel]))
+		formatString: 0.0\ %
+		lineageTag: 2ac49c7b-26c5-4929-8cfd-54ade218934b
+
+	measure 'Vélos d''écart par heure' = DIVIDE(SUM(previsions_jour[erreur_heure]), SUM(previsions_jour[heures]))
+		formatString: 0.00
+		lineageTag: 0a02eb4b-0880-4879-9dd9-f2509c458400
+
+	column station_id
+		dataType: int64
+		lineageTag: 2ff13588-a4af-4e0b-8ed6-d810a15d4293
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = User
+
+	column jour
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: f3817abd-2a30-4265-a48a-fbde93d47363
+		summarizeBy: none
+		sourceColumn: jour
+
+		variation Variation
+			isDefault
+			relationship: d3853a5e-88ff-4fc7-9f37-a587eb5eafe6
+			defaultHierarchy: LocalDateTable_b1c533d6-6c7d-43ae-8501-eb55eee9e7bc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column heures
+		dataType: int64
+		lineageTag: f2e36b8e-e7b4-44e7-a961-7aaf8dd177e2
+		summarizeBy: none
+		sourceColumn: heures
+
+		annotation SummarizationSetBy = User
+
+	column reel
+		dataType: int64
+		lineageTag: cc7f9d06-9330-4c5e-b798-b8e14f8d2e08
+		summarizeBy: none
+		sourceColumn: reel
+
+		annotation SummarizationSetBy = User
+
+	column prevu
+		dataType: double
+		lineageTag: 8d97a7d9-d9b1-46ff-a108-4c0fd45ae2cb
+		summarizeBy: none
+		sourceColumn: prevu
+
+		annotation SummarizationSetBy = User
+
+	column prevu_simple
+		dataType: double
+		lineageTag: bddbb5c5-9677-44e0-911e-a9a1099dd032
+		summarizeBy: none
+		sourceColumn: prevu_simple
+
+		annotation SummarizationSetBy = User
+
+	column erreur_heure
+		dataType: double
+		lineageTag: 73e50c87-7959-412a-b63f-1b5ab452e286
+		summarizeBy: none
+		sourceColumn: erreur_heure
+
+		annotation SummarizationSetBy = User
+
+	column erreur_heure_simple
+		dataType: double
+		lineageTag: e8a81903-7615-4bb7-bfce-a62383b89e1c
+		summarizeBy: none
+		sourceColumn: erreur_heure_simple
+
+		annotation SummarizationSetBy = User
+
+	column mois
+		dataType: int64
+		lineageTag: cc59ea99-77b5-4bc9-a9aa-5563c58de6e0
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	column nom_mois
+		dataType: string
+		lineageTag: c50ed39f-81e4-46d2-9769-a4f7fae31511
+		summarizeBy: none
+		sourceColumn: nom_mois
+		sortByColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	column arrondissement
+		dataType: string
+		lineageTag: 6edbe71a-aec8-4cf4-b362-90d056c2e747
+		summarizeBy: none
+		sourceColumn: arrondissement
+
+		annotation SummarizationSetBy = User
+
+	column type_jour
+		dataType: string
+		lineageTag: 1b5bb251-9adc-465e-88a8-ee055759d448
+		summarizeBy: none
+		sourceColumn: type_jour
+
+		annotation SummarizationSetBy = User
+
+	partition previsions_jour = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierDonnees & "previsions_jour.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

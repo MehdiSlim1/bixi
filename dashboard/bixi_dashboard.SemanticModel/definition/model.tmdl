@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DossierDonnees","stations","demande_type","scenarios","clients_perdus","duree_arrets","previsions_jour","gains_midi"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table stations
+ref table demande_type
+ref table scenarios
+ref table clients_perdus
+ref table duree_arrets
+ref table prix_equipe
+ref table valeur_depart
+ref table valeur_retour
+ref table etapes
+ref table previsions_jour
+ref table gains_midi
+ref table DateTableTemplate_8a9c58b5-2891-4dea-a7d9-b10d060e5319
+ref table LocalDateTable_b1c533d6-6c7d-43ae-8501-eb55eee9e7bc
+
+ref cultureInfo en-US
+
